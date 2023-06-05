@@ -68,6 +68,8 @@ if fall_through_input_invoked() {
 }
 ```
 
+`fall_through_input_invoked()` is placeholder for actual user input the system needs to check.
+
 The drawback of this approach is that if the player leaves the button too soon, the fall through will be cancelled and visibly "reverted".
 
 This may not be an issue if the character floats very low above the ground (in which case many advantages of the floating character model are lost). In cases it is an issue, `TnuaSimpleFallThroughPlatformsHelper` can be used to solve it.
@@ -95,12 +97,30 @@ let mut handle = fall_through_helper.with(proximity_sensor.as_mut(), ghost_senso
 
 We can then use the handle to control the fall through:
 
-## Continuous fall through
+## Fall through one layer at a time
 
 ```rust
 if fall_through_input_invoked() {
-    fall_through_helper.try_falling(true)
+    handle.try_falling(that_input_was_just_pressed())
 } else {
-    fall_through_helper.dont_fall();
+    handle.dont_fall();
+}
+```
+
+Again - `fall_through_input_invoked()` and `that_input_was_just_pressed()` are placeholders for actual user input the system needs to check.
+
+This will cause the character to fall through a single layer of ghost platforms. When the `just_pressed` argument is passed as `true` to `try_falling`, the helper will make a list of all the ghost platforms it currently detects. Typically that would be everything up to `cling_distance` below the ground. In the next frames, where `just_pressed` is `false`, the character will only fall through these platforms.
+
+When the player releases that button, and `dont_fall` is getting called each frame instead, the platforms remain in that list until the character finishes falling through them. This ensures the fall is not visibly reverted.
+
+## Fall through all the layers at once
+
+By always passing `true` to `just_pressed`, we can update the list of ghost platforms to fall through on each and every frame, making the character fall down until the player releases the button or until the character reaches a solid object.
+
+```rust
+if fall_through_input_invoked() {
+    handle.try_falling(that_input_was_just_pressed())
+} else {
+    handle.dont_fall();
 }
 ```
