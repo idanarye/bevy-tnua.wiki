@@ -50,3 +50,5 @@ fn apply_tnua_fall_through_controls(
 ```
 
 The proximity sensor terminates once it detects a non-ghost object, so all the ghost platforms are guaranteed to be higher (assuming the sensor faces down) and even if the is an original input - it's okay to overwrite it. The list is in order of proximity, so the first item will be the closest.
+
+We are checking `MIN_PROXIMITY <= ghost_platform.proximity` because by default the sensor starts detecting entities from the origin of the character entity. Since the character phases through the platform when jumping through it, we don't want to consider that character as standing on the platform when it is only halfway through it. Typically we'd want `MAX_PROXIMITY` to be the distance from the character's origin to the bottom of its collider, so that we get the same climbing behavior we get with fully solid platforms.
