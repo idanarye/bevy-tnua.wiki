@@ -96,3 +96,11 @@ let mut handle = fall_through_helper.with(proximity_sensor.as_mut(), ghost_senso
 We can then use the handle to control the fall through:
 
 ## Continuous fall through
+
+```rust
+if fall_through_input_invoked() {
+    fall_through_helper.try_falling(true)
+} else {
+    fall_through_helper.dont_fall();
+}
+```
