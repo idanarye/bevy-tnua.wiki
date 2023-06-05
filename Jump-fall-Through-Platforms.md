@@ -71,3 +71,28 @@ if fall_through_input_invoked() {
 The drawback of this approach is that if the player leaves the button too soon, the fall through will be cancelled and visibly "reverted".
 
 This may not be an issue if the character floats very low above the ground (in which case many advantages of the floating character model are lost). In cases it is an issue, `TnuaSimpleFallThroughPlatformsHelper` can be used to solve it.
+
+# `TnuaSimpleFallThroughPlatformsHelper`
+
+`TnuaSimpleFallThroughPlatformsHelper` is a component that needs to be added to the character entity:
+
+```rust
+cmd.insert(TnuaPlatformerBundle {
+    config: TnuaPlatformerConfig {
+        // ...
+    },
+    ..Default::default()
+});
+cmd.insert(TnuaGhostSensor::default()); // we already needed this one for the previous methods
+cmd.insert(TnuaSimpleFallThroughPlatformsHelper::default());
+```
+
+In the control system, instead of operating over the proximity and ghost sensors directly, we pass them to the helper (which we need to get mutably):
+
+```rust
+let mut handle = fall_through_helper.with(proximity_sensor.as_mut(), ghost_sensor, MIN_PROXIMITY);
+```
+
+We can then use the handle to control the fall through:
+
+## Continuous fall through
