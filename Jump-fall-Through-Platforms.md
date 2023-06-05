@@ -117,6 +117,8 @@ This will cause the character to fall through a single layer of ghost platforms.
 
 When the player releases that button, and `dont_fall` is getting called each frame instead, the platforms remain in that list until the character finishes falling through them. This ensures the fall is not visibly reverted.
 
+https://github.com/idanarye/bevy-tnua/assets/1149255/67dee29a-685a-4965-80d3-5c82d76aab78
+
 ## Fall through all the layers at once
 
 By always passing `true` to `just_pressed`, we can update the list of ghost platforms to fall through on each and every frame, making the character fall down until the player releases the button or until the character reaches a solid object.
@@ -128,3 +130,5 @@ if fall_through_input_invoked() {
     handle.dont_fall();
 }
 ```
+
+https://github.com/idanarye/bevy-tnua/assets/1149255/c6cb7566-4dc2-4309-83d7-03bf2cb399ef
