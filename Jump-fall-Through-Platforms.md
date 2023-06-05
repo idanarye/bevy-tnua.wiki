@@ -72,7 +72,9 @@ if fall_through_input_invoked() {
 
 `fall_through_input_invoked()` is placeholder for actual user input the system needs to check.
 
-The drawback of this approach is that if the player leaves the button too soon, the fall through will be cancelled and visibly "reverted".
+The drawback of this approach is that if the player leaves the button too soon, the fall through will be cancelled and visibly "reverted":
+
+https://github.com/idanarye/bevy-tnua/assets/1149255/71b5a1d4-d968-4efa-848a-2572c0a98ecc
 
 This may not be an issue if the character floats very low above the ground (in which case many advantages of the floating character model are lost). In cases it is an issue, `TnuaSimpleFallThroughPlatformsHelper` can be used to solve it.
 
