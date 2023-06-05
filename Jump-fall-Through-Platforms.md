@@ -29,6 +29,8 @@ app.add_system(apply_tnua_fall_through_controls.in_set(TnuaUserControlsSystemSet
 
 # Just jump-through
 
+Manually check if any ghost platforms were detected, and move the first one to override the proximity sensor's output:
+
 ```rust
 fn apply_tnua_fall_through_controls(
     mut query: Query<
@@ -37,7 +39,7 @@ fn apply_tnua_fall_through_controls(
     >,
 ) { 
     for (mut proximity_sensor, ghost_sensor) in query.iter_mut() {
-        if let Some(ghost_platform) = ghost_sensor.0.first() {
+        for ghost_platform in ghost_sensor.iter() {
             if MIN_PROXIMITY <= ghost_platform.proximity {
                 proximity_sensor.output = Some(ghost_platform.clone());
                 break;
@@ -46,3 +48,5 @@ fn apply_tnua_fall_through_controls(
     }
 }
 ```
+
+The proximity sensor terminates once it detects a non-ghost object, so all the ghost platforms are guaranteed to be higher (assuming the sensor faces down) and even if the is an original input - it's okay to overwrite it. The list is in order of proximity, so the first item will be the closest.
