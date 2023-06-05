@@ -52,3 +52,22 @@ fn apply_tnua_fall_through_controls(
 The proximity sensor terminates once it detects a non-ghost object, so all the ghost platforms are guaranteed to be higher (assuming the sensor faces down) and even if the is an original input - it's okay to overwrite it. The list is in order of proximity, so the first item will be the closest.
 
 We are checking `MIN_PROXIMITY <= ghost_platform.proximity` because by default the sensor starts detecting entities from the origin of the character entity. Since the character phases through the platform when jumping through it, we don't want to consider that character as standing on the platform when it is only halfway through it. Typically we'd want `MAX_PROXIMITY` to be the distance from the character's origin to the bottom of its collider, so that we get the same climbing behavior we get with fully solid platforms.
+
+# Simplistic fall-through
+
+Since standing on a ghost platform requires actively overriding the proximity sensor's `output`, falling through can be as simple as not overriding it:
+
+```rust
+if fall_through_input_invoked() {
+    for ghost_platform in ghost_sensor.iter() {
+        if MIN_PROXIMITY <= ghost_platform.proximity {
+            proximity_sensor.output = Some(ghost_platform.clone());
+            break;
+        }
+    }
+}
+```
+
+The drawback of this approach is that if the player leaves the button too soon, the fall through will be cancelled and visibly "reverted".
+
+This may not be an issue if the character floats very low above the ground (in which case many advantages of the floating character model are lost). In cases it is an issue, `TnuaSimpleFallThroughPlatformsHelper` can be used to solve it.
