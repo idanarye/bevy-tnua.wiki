@@ -53,6 +53,8 @@ The proximity sensor terminates once it detects a non-ghost object, so all the g
 
 We are checking `MIN_PROXIMITY <= ghost_platform.proximity` because by default the sensor starts detecting entities from the origin of the character entity. Since the character phases through the platform when jumping through it, we don't want to consider that character as standing on the platform when it is only halfway through it. Typically we'd want `MAX_PROXIMITY` to be the distance from the character's origin to the bottom of its collider, so that we get the same climbing behavior we get with fully solid platforms.
 
+https://github.com/idanarye/bevy-tnua/assets/1149255/dbdb0c4e-125b-4cf4-9813-9c9a9d13dc7d
+
 # Simplistic fall-through
 
 Since standing on a ghost platform requires actively overriding the proximity sensor's `output`, falling through can be as simple as not overriding it:
