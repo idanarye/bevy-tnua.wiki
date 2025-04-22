@@ -19,3 +19,17 @@ fn user_control_system(
     }
 }
 ```
+
+Then you can iterate the blips:
+
+```rust
+for blip in radar_lens.iter_blips() {
+    // ...
+}
+```
+
+And decide what to do with each blip.
+
+Note that:
+* The `blip` is of type `TnuaRadarBlipLens`, which contain useful helper methods for inspecting the geometry.
+* All colliders create blips when in range - it's up to the user system to filter out the ones it needs (e.g. only support wall jumping from walls that have a certain marker component on them)
